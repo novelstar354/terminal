@@ -1,1 +1,50 @@
+コマンド
+sudo apt install -y zsh git curl
+chsh -s "$(wich zsh)"
+認証失敗する
+which zsh
+結果:/usr/bin/zshのような感じならOK
+cat /etc/shells
+結果に/usr/bin/zshがないとき{
+echo /usr/bin/zsh | sudo tee -a /etc/shells
+}
+sudo usermod -s /usr/bin/zsh "$USER"
+getent passwd "$USER"
+結果の最後の項目が/usr/bin/zshならOK
+ターミナルを開き直す
+変更できなかった場合{
+echo "USER=$USER"
+whoami
+which zsh
+cat /etc/shells
+getent passwd "$USER"
+これを全部実行して送って。
+}
+sudo apt install -y zsh-autosuggestions zsh-syntax-highlighting
+source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+source ~/.zshrc
 
+エラーが出た場合{
+ログが
+-bash:  ! ${+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE} : 誤った代入です
+-bash:  ! ${+ZSH_AUTOSUGGEST_ORIGINAL_WIDGET_PREFIX} : 誤った代入です
+-bash:  ! ${+ZSH_AUTOSUGGEST_STRATEGY} : 誤った代入です
+-bash:  ! ${+ZSH_AUTOSUGGEST_CLEAR_WIDGETS} : 誤った代入です
+-bash:  ! ${+ZSH_AUTOSUGGEST_ACCEPT_WIDGETS} : 誤った代入です
+-bash:  ! ${+ZSH_AUTOSUGGEST_EXECUTE_WIDGETS} : 誤った代入です
+-bash:  ! ${+ZSH_AUTOSUGGEST_PARTIAL_ACCEPT_WIDGETS} : 誤った代入です
+-bash:  ! ${+ZSH_AUTOSUGGEST_IGNORE_WIDGETS} : 誤った代入です
+-bash:  ! ${+ZSH_AUTOSUGGEST_COMPLETIONS_PTY_NAME} : 誤った代入です
+-bash: /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh: 行 95: 予期しないトークン `(' 周辺に構文エラーがあります
+-bash: /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh: 行 95: `         user:_zsh_autosuggest_(bound|orig)_*)'
+
+こんな感じなら{
+echo $0を実行
+結果が-bashのとき{
+zsh
+source ~/.zshrc
+}
+
+}
+}
